@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111b">
+  <title>Lyra 1 — همراه هوشمند</title>
+  <style>
+    :root{color-scheme:dark;--bg:#11111b;--panel:#1b1b29;--panel2:#242437;--text:#f4f1fb;--muted:#aaa5bb;--accent:#c5a5ff;--line:#343248}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#393052 0,transparent 55%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;display:flex;justify-content:center}
+    .app{width:min(100%,760px);min-height:100vh;display:flex;flex-direction:column;padding:22px 18px 16px}
+    header{display:flex;align-items:center;gap:12px;padding:8px 4px 20px;border-bottom:1px solid var(--line)}
+    .orb{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2e7ff,#b38be9 38%,#5a477f 72%);box-shadow:0 0 28px #b38be955}
+    h1{font-size:20px;margin:0 0 5px;letter-spacing:.3px}.sub{font-size:12px;color:var(--muted)}
+    .status{margin-right:auto;font-size:11px;color:#b9e6ce;background:#244033;padding:7px 10px;border-radius:30px}
+    main{flex:1;display:flex;flex-direction:column;gap:14px;padding:26px 2px;overflow:auto}
+    .welcome{text-align:center;margin:auto auto 12px;max-width:460px}.welcome .moon{font-size:36px}.welcome h2{font-size:23px;margin:12px 0 8px}.welcome p{color:var(--muted);font-size:14px;line-height:2;margin:0}
+    .message{max-width:82%;padding:13px 16px;border-radius:18px;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+    .lyra{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-top-right-radius:5px}
+    .user{align-self:flex-end;background:#493a65;border:1px solid #665083;border-top-left-radius:5px}
+    .composer{display:flex;gap:10px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+    textarea{flex:1;resize:none;min-height:46px;max-height:130px;border:0;outline:0;background:transparent;color:var(--text);font:14px Tahoma,Arial;line-height:1.8;padding:10px}
+    button{border:0;border-radius:13px;background:var(--accent);color:#21172f;font-weight:bold;padding:0 18px;cursor:pointer;font:14px Tahoma,Arial}button:hover{filter:brightness(1.08)}button:focus-visible,textarea:focus-visible{outline:2px solid white;outline-offset:3px}
+    footer{text-align:center;color:#777287;font-size:11px;padding:12px 0 2px}
+    @media(max-width:480px){.app{padding:14px 12px 10px}.message{max-width:90%}.welcome h2{font-size:20px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="orb" aria-hidden="true"></div>
+      <div><h1>Lyra</h1><div class="sub">همراهی برای فکرها، ایده‌ها و گفتگوها</div></div>
+      <div class="status">نمونه اولیه</div>
+    </header>
+    <main id="chat" aria-live="polite">
+      <section class="welcome" id="welcome">
+        <div class="moon">☾</div>
+        <h2>سلام، من لایرا هستم.</h2>
+        <p>اینجا نقطه‌ی شروع گفت‌وگوی ماست. می‌توانی از ایده‌هایت بگویی، سؤال بپرسی یا فقط کمی گپ بزنی.</p>
+      </section>
+      <div class="message lyra">سلام! ✨ دوست داری از کجا شروع کنیم؟</div>
+    </main>
+    <form class="composer" id="form">
+      <textarea id="input" rows="1" placeholder="پیامت را برای لایرا بنویس..." aria-label="پیام شما"></textarea>
+      <button type="submit">ارسال</button>
+    </form>
+    <footer>Lyra 1 · نسخه نمایشی محلی · هنوز به مدل هوش مصنوعی متصل نیست</footer>
+  </div>
+  <script>
+    const form=document.getElementById('form');
+    const input=document.getElementById('input');
+    const chat=document.getElementById('chat');
+    function addMessage(text,kind){const el=document.createElement('div');el.className='message '+kind;el.textContent=text;chat.appendChild(el);el.scrollIntoView({behavior:'smooth',block:'end'});}
+    form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;addMessage(value,'user');input.value='';setTimeout(()=>addMessage('پیامت رسید. 🌙 من فعلاً در نسخه‌ی نمایشی هستم و هنوز به یک مدل هوش مصنوعی وصل نشده‌ام؛ اتصال امن هوش مصنوعی مرحله‌ی بعد پروژه است.','lyra'),350);});
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+  </script>
+</body>
+</html>
